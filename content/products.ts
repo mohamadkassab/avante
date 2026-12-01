@@ -71,6 +71,8 @@ export type ProductCategory = {
   title: string;
   description: string;
   image: ImageRef;
+  /** Cover for the home "Our Products" card when it differs from the /products row cover. */
+  homeImage?: ImageRef;
   images: ImageRef[];
   items: ProductPoint[];
   documents: ProductDocuments;
@@ -104,6 +106,10 @@ export const productCategories: ProductCategory[] = [
       "A complete range of engineered kitchen canopies designed to capture heat, grease, smoke, and vapours with maximum efficiency, delivering safer kitchens and superior ventilation performance.",
     image: {
       src: asset("/images/products/commercial-kitchen-canopies/condensate-hood/cover-CD.webp"),
+      alt: "Commercial Kitchen Canopies",
+    },
+    homeImage: {
+      src: asset("/images/products/commercial-kitchen-canopies/home-cover.webp"),
       alt: "Commercial Kitchen Canopies",
     },
     images: [
@@ -742,7 +748,7 @@ export const productCategories: ProductCategory[] = [
     description:
       "Comprehensive HVAC solutions delivering reliable climate control, exceptional indoor air quality, and energy-efficient operation across every project.",
     image: {
-      src: "https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=800&q=80",
+      src: asset("/images/products/hvac/cover.webp"),
       alt: "HVAC",
     },
     images: [
@@ -872,7 +878,7 @@ export const productCategories: ProductCategory[] = [
     description:
       "Advanced fire safety and intelligent ventilation technologies designed to protect commercial kitchens while reducing energy consumption.",
     image: {
-      src: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800&q=80",
+      src: asset("/images/products/fire-smart-control-systems/cover.webp"),
       alt: "Fire & Smart Control Systems",
     },
     images: [

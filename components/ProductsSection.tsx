@@ -45,8 +45,8 @@ function ProductCard({ item, index }: { item: ProductCategory; index: number }) 
         <Box
           component="img"
           className="card-img"
-          src={item.image.src}
-          alt={item.image.alt}
+          src={(item.homeImage ?? item.image).src}
+          alt={(item.homeImage ?? item.image).alt}
           sx={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
         />
         <Box sx={{ position: "absolute", inset: 0, background: "var(--products-overlay)" }} />
