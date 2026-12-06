@@ -156,11 +156,12 @@ export default function ContactForm() {
 
           <Box>
             <Typography component="label" htmlFor="phone" sx={labelSx}>
-              Phone Number
+              Phone Number *
             </Typography>
             <TextField
               id="phone"
               name="phone"
+              required
               fullWidth
               size="small"
               placeholder="+971 4 239 2882"
@@ -173,11 +174,12 @@ export default function ContactForm() {
 
           <Box>
             <Typography component="label" htmlFor="company" sx={labelSx}>
-              Company Name
+              Company Name *
             </Typography>
             <TextField
               id="company"
               name="company"
+              required
               fullWidth
               size="small"
               placeholder="Your Company"
@@ -190,11 +192,12 @@ export default function ContactForm() {
 
           <Box>
             <Typography component="label" htmlFor="location" sx={labelSx}>
-              Your Location
+              Country *
             </Typography>
             <TextField
               id="location"
               name="location"
+              required
               fullWidth
               size="small"
               placeholder="e.g. United Arab Emirates"
@@ -224,11 +227,12 @@ export default function ContactForm() {
 
           <Box>
             <Typography component="label" htmlFor="inquiry_type" sx={labelSx}>
-              Inquiry Type
+              Inquiry Type *
             </Typography>
             <TextField
               id="inquiry_type"
               name="inquiry_type"
+              required
               select
               fullWidth
               size="small"
@@ -247,12 +251,11 @@ export default function ContactForm() {
 
           <Box>
             <Typography component="label" htmlFor="message" sx={labelSx}>
-              Message *
+              Message
             </Typography>
             <TextField
               id="message"
               name="message"
-              required
               fullWidth
               multiline
               rows={4}
