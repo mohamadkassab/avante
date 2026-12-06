@@ -77,6 +77,11 @@
   /* Doc link (icon + text, reusable) */
   --doclink-icon-gap: 0.75rem;
   --doclink-icon-size: 1.6rem;
+  /* Dropdown listing several files behind one doc link */
+  --doclink-menu-offset: 0.5rem;
+  --doclink-menu-radius: var(--radius-card);
+  --doclink-menu-shadow: var(--shadow-lg);
+  --doclink-menu-font-size: var(--font-size-nav);
 
   /* Logo */
   --logo-circle-size: 40px;

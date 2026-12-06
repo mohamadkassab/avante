@@ -16,8 +16,7 @@ export const products = {
     button: { label: "GET IN TOUCH", href: "/contact" },
   },
   // Document link labels shown on the product detail page. Hrefs are per point
-  // (falling back to the category — see `productCategories[].documents`); the
-  // labels are shared across all products.
+  // (`ProductPoint.documents`); the labels are shared across all products.
   docLabels: {
     manual: "Installation & Operation Manual",
     specSheets: "Technical Spec Sheets",
@@ -28,12 +27,27 @@ export const products = {
 };
 
 type ImageRef = { src: string; alt: string };
+export type DocFile = { label: string; href: string };
+
+/**
+ * Downloads for one product point. A missing entry hides its link on the
+ * detail page — there is no category-level fallback, so a point never shows a
+ * link to another product's file or to a placeholder.
+ */
 type ProductDocuments = {
-  catalogue: string;
-  manual: string;
-  specSheets: string;
-  electricalDrawing: string;
+  manual?: string;
+  electricalDrawings?: DocFile[];
 };
+
+// Files live on CloudFront under /Documents (see content/asset.ts). They are
+// uploaded with `Content-Disposition: attachment`: the CDN is a different
+// origin from the site, so an <a download> attribute would be ignored and the
+// browser would open the PDF instead of downloading it.
+const manual = (file: string) => asset(`/Documents/Manuals/${file}`);
+const drawing = (label: string, file: string): DocFile => ({
+  label,
+  href: asset(`/Documents/Electrical-Drawings/${file}`),
+});
 type ProductSpec = { title: string; body: string | string[] };
 
 /**
@@ -47,8 +61,8 @@ export type ProductModel = { name: string; specSheet: string; catalogue: string 
  * Each point has its own detail page at `/products/<category>/<point>`.
  *
  * Only `title` is required. The optional fields are per-point overrides: when
- * absent, the point inherits its category's description, gallery, documents and
- * specs (see `findProductPoint`). Fill these in as real per-product content
+ * absent, the point inherits its category's description and specs (see
+ * `findProductPoint`). Fill these in as real per-product content
  * becomes available.
  */
 export type ProductPoint = {
@@ -75,7 +89,6 @@ export type ProductCategory = {
   homeImage?: ImageRef;
   images: ImageRef[];
   items: ProductPoint[];
-  documents: ProductDocuments;
   specs: ProductSpec[];
 };
 
@@ -93,10 +106,6 @@ export type ProductCategory = {
  * of `{ title, body }` sections, where `body` is a paragraph (string) or a
  * bullet list (string[]). The content below is PLACEHOLDER — replace with the
  * real technical data.
- *
- * `documents` holds the (placeholder) download links surfaced on the detail
- * page: `catalogue` and `manual` as text links, `specSheets` and
- * `electricalDrawing` as buttons. Replace each "#" with the real file link.
  */
 export const productCategories: ProductCategory[] = [
   {
@@ -134,6 +143,13 @@ export const productCategories: ProductCategory[] = [
       {
         title: "High Efficiency Kitchen Hood",
         models: ["AV-EF", "AV-SEF", "A-EF", "A-SEF"],
+        documents: {
+          manual: manual("Avante_IOM_AV-EF_AV-SEF.pdf"),
+          electricalDrawings: [
+            drawing("EF — 1 section", "Avante_EF_1SEC.pdf"),
+            drawing("SEF — 1 section", "Avante_SEF_1SEC.pdf"),
+          ],
+        },
         description:
           "A high-performance commercial kitchen canopy designed to efficiently capture and extract heat, smoke, grease, and cooking fumes. Built for reliability and compliance, it provides effective ventilation for a wide range of commercial cooking applications.",
         image: {
@@ -193,6 +209,13 @@ export const productCategories: ProductCategory[] = [
       {
         title: "High Efficiency Kitchen Hood with Ultraviolet Filtration",
         models: ["AV-EF-UV", "AV-SEF-UV", "A-EF-UV", "A-SEF-UV"],
+        documents: {
+          manual: manual("Avante_IOM_AV-EF-UV_AV-SEF-UV.pdf"),
+          electricalDrawings: [
+            drawing("EF-UV — 1 section", "Avante_EF_UV_1SEC.pdf"),
+            drawing("SEF-UV — 1 section", "Avante_SEF_UV_1SEC.pdf"),
+          ],
+        },
         description:
           "Designed for heavy-duty grease-producing kitchens, this canopy integrates ultraviolet filtration technology to significantly reduce grease vapours, duct contamination, and exhaust odours while maintaining high extraction efficiency.",
         image: {
@@ -252,6 +275,17 @@ export const productCategories: ProductCategory[] = [
       {
         title: "High Efficiency Kitchen Hood with Water Mist",
         models: ["AV-EF-WM", "AV-SEF-WM", "A-EF-WM", "A-SEF-WM"],
+        documents: {
+          manual: manual("Avante_IOM_AV-EF-WM_AV-SEF-WM.pdf"),
+          electricalDrawings: [
+            drawing("EF-WM — built-in water mist, 1 section", "Avante_EF_INBUILT_WATERMIST_1SEC.pdf"),
+            drawing("EF-WM — water mist panel with pumps, 1 section", "Avante_EF_WATERMIST_PANEL_PUMPS_1SEC.pdf"),
+            drawing("EF-WM — water mist panel with pumps, 2 sections", "Avante_EF_WATERMIST_PANEL_PUMPS_2SEC.pdf"),
+            drawing("SEF-WM — built-in water mist, 1 section", "Avante_SEF_INBUILT_WATERMIST_1SEC.pdf"),
+            drawing("SEF-WM — water mist panel with pumps, 1 section", "Avante_SEF_WATERMIST_PANEL_PUMPS_1SEC.pdf"),
+            drawing("SEF-WM — water mist panel with pumps, 2 sections", "Avante_SEF_WATERMIST_PANEL_PUMPS_2SEC.pdf"),
+          ],
+        },
         description:
           "Engineered for high-temperature and solid fuel cooking applications, this canopy incorporates a cold-water mist system to cool grease-laden exhaust and improve filtration performance.",
         image: {
@@ -310,6 +344,15 @@ export const productCategories: ProductCategory[] = [
       {
         title: "High Efficiency Kitchen Hood with Water Wash",
         models: ["AV-EF-WW", "AV-SEF-WW"],
+        documents: {
+          manual: manual("Avante_IOM_AV-EF-WW_AV-SEF-WW.pdf"),
+          electricalDrawings: [
+            drawing("EF-WW — 1 section", "Avante_EF_WW_1SEC.pdf"),
+            drawing("EF-WW — 2 sections", "Avante_EF_WW_2SEC.pdf"),
+            drawing("SEF-WW — 1 section", "Avante_SEF_WW_1SEC.pdf"),
+            drawing("SEF-WW — 2 sections", "Avante_SEF_WW_2SEC.pdf"),
+          ],
+        },
         description:
           "Featuring an automatic hot water wash system, this canopy continuously cleans internal components, reducing grease accumulation and minimizing maintenance requirements for demanding commercial kitchens.",
         image: {
@@ -361,6 +404,15 @@ export const productCategories: ProductCategory[] = [
       {
         title: "High Efficiency Kitchen Hood with Water Mist and Water Wash",
         models: ["AV-EF-WMW", "AV-SEF-WMW"],
+        documents: {
+          manual: manual("Avante_IOM_AV-EF-WMW_AV-SEF-WMW.pdf"),
+          electricalDrawings: [
+            drawing("EF-WMW — 1 section", "Avante_EF_WATERMIST_WASH_PANEL_PUMPS_1SEC.pdf"),
+            drawing("EF-WMW — 2 sections", "Avante_EF_WATERMIST_WASH_PANEL_PUMPS_2SEC.pdf"),
+            drawing("SEF-WMW — 1 section", "Avante_SEF_WATERMIST_WASH_PANEL_PUMPS_1SEC.pdf"),
+            drawing("SEF-WMW — 2 sections", "Avante_SEF_WATERMIST_WASH_PANEL_PUMPS_2SEC.pdf"),
+          ],
+        },
         description:
           "Combining cold water mist technology with an automatic water wash system, this canopy provides enhanced grease management, improved safety, and automated internal cleaning for intensive cooking operations.",
         specs: [
@@ -409,6 +461,15 @@ export const productCategories: ProductCategory[] = [
       {
         title: "High Efficiency Kitchen Hood with Ultraviolet and Water Mist",
         models: ["AV-EF-UVWM", "AV-SEF-UVWM"],
+        documents: {
+          manual: manual("Avante_IOM_AV-EF-UVWM_AV-SEF-UVWM.pdf"),
+          electricalDrawings: [
+            drawing("EF-UVWM — built-in water mist, 1 section", "Avante_EF_UV_INBUILT_WATERMIST_1SEC.pdf"),
+            drawing("EF-UVWM — water mist panel, 1 section", "Avante_EF_UV_WATERMIST_PANEL_1SEC.pdf"),
+            drawing("SEF-UVWM — built-in water mist, 1 section", "Avante_SEF_UV_INBUILT_WATERMIST_1SEC.pdf"),
+            drawing("SEF-UVWM — water mist panel, 1 section", "Avante_SEF_UV_WATERMIST_PANEL_1SEC.pdf"),
+          ],
+        },
         description:
           "A dual-technology canopy combining ultraviolet filtration and cold-water mist to maximize grease extraction and improve air quality in high-intensity commercial kitchens.",
         specs: [
@@ -457,6 +518,13 @@ export const productCategories: ProductCategory[] = [
       {
         title: "High Efficiency Kitchen Hood with Ultraviolet and Water Wash",
         models: ["AV-EF-UVWW", "AV-SEF-UVWW"],
+        documents: {
+          manual: manual("Avante_IOM_AV-EF-UVWW_AV-SEF-UVWW.pdf"),
+          electricalDrawings: [
+            drawing("EF-UVWW", "Avante_EF_UV_WW.pdf"),
+            drawing("SEF-UVWW", "Avante_SEF_UV_WW.pdf"),
+          ],
+        },
         description:
           "Designed for kitchens requiring maximum grease control, this canopy combines ultraviolet filtration with an automatic water wash system for superior extraction performance and simplified maintenance.",
         specs: [
@@ -505,6 +573,9 @@ export const productCategories: ProductCategory[] = [
       {
         title: "Condensate Hood",
         models: ["AV-CD"],
+        documents: {
+          manual: manual("Avante_IOM_AV-CD.pdf"),
+        },
         description:
           "Specially designed for non-grease cooking equipment, the condensate hood efficiently captures steam, moisture, and condensation, helping maintain a dry, comfortable, and hygienic kitchen environment.",
         image: {
@@ -546,12 +617,6 @@ export const productCategories: ProductCategory[] = [
         ],
       },
     ],
-    documents: {
-      catalogue: "#",
-      manual: "#",
-      specSheets: "#",
-      electricalDrawing: "#",
-    },
     specs: [
       {
         title: "Specifications",
@@ -594,6 +659,9 @@ export const productCategories: ProductCategory[] = [
     items: [
       {
         title: "Ventilated Ceiling",
+        documents: {
+          manual: manual("Avante_IOM_AV-VC.pdf"),
+        },
         description:
           "Factory-fabricated stainless steel ventilated ceiling system designed for complete kitchen coverage, delivering uniform extraction, integrated air supply, and high-efficiency grease removal.",
         image: {
@@ -639,6 +707,9 @@ export const productCategories: ProductCategory[] = [
       {
         title: "SDU (Service Distribution Unit)",
         models: ["SDU"],
+        documents: {
+          manual: manual("Avante_IOM_AV-SDU.pdf"),
+        },
 
         description:
           "The Avante Service Distribution Unit (SDU) is a centralized utility delivery system designed to safely distribute gas, electrical power, and auxiliary services to commercial cooking equipment. It eliminates floor clutter, improves safety, and ensures compliance with international kitchen safety standards.",
@@ -666,6 +737,9 @@ export const productCategories: ProductCategory[] = [
       {
         title: "Mobile Cooking Unit",
         models: ["AV-MCU"],
+        documents: {
+          manual: manual("Avante_IOM_AV-MCU.pdf"),
+        },
         description:
           "High-performance mobile cooking unit with integrated air extraction, engineered for front-of-house applications, flexible placement, and efficient, on-demand preparation.",
         image: {
@@ -690,6 +764,9 @@ export const productCategories: ProductCategory[] = [
       {
         title: "Slim Hood",
         models: ["AV-SH"],
+        documents: {
+          manual: manual("Avante_IOM_AV-SH.pdf"),
+        },
         description:
           "Avante Slim Hood is a compact, high-efficiency kitchen ventilation system designed for light to medium-duty cooking applications. It removes heat, smoke, grease, and odours effectively while maintaining a clean environment.",
         image: {
@@ -716,12 +793,6 @@ export const productCategories: ProductCategory[] = [
         ],
       },
     ],
-    documents: {
-      catalogue: "#",
-      manual: "#",
-      specSheets: "#",
-      electricalDrawing: "#",
-    },
     specs: [
       {
         title: "Specifications",
@@ -846,12 +917,6 @@ export const productCategories: ProductCategory[] = [
         ],
       },
     ],
-    documents: {
-      catalogue: "#",
-      manual: "#",
-      specSheets: "#",
-      electricalDrawing: "#",
-    },
     specs: [
       {
         title: "Specifications",
@@ -948,12 +1013,6 @@ export const productCategories: ProductCategory[] = [
         ],
       },
     ],
-    documents: {
-      catalogue: "#",
-      manual: "#",
-      specSheets: "#",
-      electricalDrawing: "#",
-    },
     specs: [
       {
         title: "Specifications",
@@ -1029,7 +1088,7 @@ export function findProductPoint(categorySlug: string, pointSlug: string): Resol
     // placeholder — it does NOT borrow the category's cover/gallery.
     image: point.image ?? PLACEHOLDER_IMAGE,
     images: point.image ? point.images ?? [] : [],
-    documents: point.documents ?? category.documents,
+    documents: point.documents ?? {},
     specs: point.specs ?? category.specs,
     // Per-model document links are placeholders for now. A point with no model
     // codes yet shows a single "TEST" button so the missing data stays visible.

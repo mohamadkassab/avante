@@ -4,6 +4,7 @@ import FileDownloadOutlinedIcon from "@mui/icons-material/FileDownloadOutlined";
 import MenuBookIcon from "@mui/icons-material/MenuBook";
 import { products, type ResolvedProduct } from "@/content/products";
 import DocLink from "@/components/DocLink";
+import DocMenu from "@/components/DocMenu";
 import ProductModelSelector from "@/components/ProductModelSelector";
 import SectionShell from "@/components/SectionShell";
 import SectionHeading from "@/components/SectionHeading";
@@ -84,15 +85,17 @@ export default function ProductDetail({ product }: { product: ResolvedProduct })
     
                 }}
               >
-                                <DocLink
-                  href={product.documents.manual}
-                  icon={<MenuBookIcon />} 
-                  label={products.docLabels.manual}
-                />
-                <DocLink 
-                href={product.documents.electricalDrawing} 
-                icon={<FileDownloadOutlinedIcon />}
-                label={products.docLabels.electricalDrawing} 
+                {product.documents.manual && (
+                  <DocLink
+                    href={product.documents.manual}
+                    icon={<MenuBookIcon />}
+                    label={products.docLabels.manual}
+                  />
+                )}
+                <DocMenu
+                  files={product.documents.electricalDrawings ?? []}
+                  icon={<FileDownloadOutlinedIcon />}
+                  label={products.docLabels.electricalDrawing}
                 />
 
               </Box>
