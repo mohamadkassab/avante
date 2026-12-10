@@ -643,7 +643,7 @@ export const productCategories: ProductCategory[] = [
     description:
       "Purpose-built ventilation innovations that optimize workflow, improve functionality, and adapt to the unique demands of every commercial kitchen.",
     image: {
-      src: "https://images.unsplash.com/photo-1504204267155-aaad8e81290d?w=800&q=80",
+      src: asset("/images/products/special-kitchen-ventilation-products/cover.webp"),
       alt: "Special Kitchen Ventilation Products",
     },
     images: [

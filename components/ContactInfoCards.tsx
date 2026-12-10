@@ -5,6 +5,8 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { useInView } from "@/hooks/useInView";
 import { contact } from "@/content/contact";
+import LinkedInIcon from "@mui/icons-material/LinkedIn";
+import NorthEastIcon from "@mui/icons-material/NorthEast";
 import HeroVideo from "@/components/HeroVideo";
 
 const { info, video } = contact;
@@ -109,9 +111,47 @@ export default function ContactInfoCards() {
             borderRadius: "var(--radius-card)",
             overflow: "hidden",
             boxShadow: "var(--shadow-sm)",
+            "& video": { transition: "transform var(--duration-image) ease" },
+            "&:hover video, &:focus-visible video": { transform: "scale(var(--contact-video-hover-scale))" },
+            "&:hover .video-badge, &:focus-visible .video-badge": {
+              bgcolor: "var(--color-linkedin)",
+              borderColor: "var(--color-linkedin)",
+            },
+            "&:hover .video-badge-arrow, &:focus-visible .video-badge-arrow": {
+              transform:
+                "translate(var(--contact-video-badge-arrow-shift), calc(-1 * var(--contact-video-badge-arrow-shift)))",
+            },
           }}
         >
-          <HeroVideo webm={video.webm} mp4={video.mp4} startWhenVisible />
+          <HeroVideo mp4={video.mp4} startWhenVisible position="top" />
+          <Box
+            className="video-badge"
+            sx={{
+              position: "absolute",
+              right: "var(--contact-video-badge-offset)",
+              bottom: "var(--contact-video-badge-offset)",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "var(--contact-video-badge-gap)",
+              px: "var(--contact-video-badge-px)",
+              py: "var(--contact-video-badge-py)",
+              borderRadius: "var(--contact-video-badge-radius)",
+              bgcolor: "var(--color-btn-glass-bg)",
+              border: "var(--contact-video-badge-border-width) solid var(--color-btn-glass-border)",
+              backdropFilter: "var(--contact-video-badge-blur)",
+              color: "var(--color-text-white)",
+              fontSize: "var(--contact-video-badge-font-size)",
+              fontWeight: "var(--font-weight-medium)",
+              transition: "background-color var(--duration-base), border-color var(--duration-base)",
+            }}
+          >
+            <LinkedInIcon sx={{ fontSize: "var(--contact-video-badge-icon-size)" }} />
+            {video.label}
+            <NorthEastIcon
+              className="video-badge-arrow"
+              sx={{ fontSize: "var(--contact-video-badge-arrow-size)", transition: "transform var(--duration-base)" }}
+            />
+          </Box>
         </Box>
       </Box>
     </Box>

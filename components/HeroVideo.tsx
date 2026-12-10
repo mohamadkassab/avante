@@ -8,9 +8,17 @@ interface HeroVideoProps {
   poster?: string;
   /** Wait until the video scrolls into view, then keep playing even once it leaves. */
   startWhenVisible?: boolean;
+  /** Which edge stays in frame when `cover` crops the video — "top" trims from the bottom. */
+  position?: "center" | "top";
 }
 
-export default function HeroVideo({ webm, mp4, poster, startWhenVisible = false }: HeroVideoProps) {
+export default function HeroVideo({
+  webm,
+  mp4,
+  poster,
+  startWhenVisible = false,
+  position = "center",
+}: HeroVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -46,7 +54,7 @@ export default function HeroVideo({ webm, mp4, poster, startWhenVisible = false 
       loop
       playsInline
       poster={poster}
-      style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
+      style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: position }}
     >
       {webm && <source src={webm} type="video/webm" />}
       <source src={mp4} type="video/mp4" />

@@ -9,13 +9,12 @@ export const contact = {
       { icon: "mail",   title: "Email",           value: "sales@avanteuae.com" },
     ],
   },
-  // PLACEHOLDER video (the home hero video) until the real one is shared.
+  // Portrait (1080x1350) clip shown in a 16:9 box, pinned to the top so the bottom is trimmed.
   // Clicking it opens Avante's LinkedIn page, the same link as the footer.
   video: {
-    webm: asset("/Videos/hero-video.webm"),
-    mp4: asset("/Videos/hero-video.mp4"),
+    mp4: asset("/Videos/contact-linkedin.mp4"),
     href: footer.social.find((s) => s.icon === "linkedin")!.href,
-    label: "Avante on LinkedIn",
+    label: "Follow us on LinkedIn",
   },
   form: {
     heading: "Send us a Message",

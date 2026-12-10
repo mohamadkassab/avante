@@ -165,7 +165,8 @@
 
   /* Product detail page (single product) */
   --product-page-gap: 2.5rem;
-  --product-page-image-bg: var(--color-section-bg-off-white);
+  /* Transparent so the border is the only frame; product cut-outs sit straight on the page. */
+  --product-page-image-bg: transparent;
   --product-page-gallery-gap: 1rem;
   --product-page-thumb-size: 4.5rem;
   --product-page-thumb-gap: 0.75rem;
@@ -191,7 +192,7 @@
   /* Product detail page — model selector */
   --product-model-row-gap: 1rem;
   --product-model-btn-text: var(--color-text-primary);
-  --product-model-btn-bg: var(--product-page-image-bg);
+  --product-model-btn-bg: var(--color-section-bg-off-white);
   --product-model-btn-border-width: var(--product-page-image-border-width);
   --product-model-btn-border-color: var(--product-page-image-border-color);
 
@@ -342,6 +343,20 @@
   --contact-form-p: 2rem;
   --contact-label-size: 0.875rem;
   --contact-video-aspect: 16 / 9;
+  --contact-video-hover-scale: 1.03;
+  /* "Follow us on LinkedIn" pill on the contact video */
+  --color-linkedin: #0A66C2;
+  --contact-video-badge-offset: 1rem;
+  --contact-video-badge-px: 1rem;
+  --contact-video-badge-py: 0.5rem;
+  --contact-video-badge-gap: 0.5rem;
+  --contact-video-badge-radius: 999px;
+  --contact-video-badge-border-width: 1px;
+  --contact-video-badge-blur: blur(8px);
+  --contact-video-badge-font-size: 0.875rem;
+  --contact-video-badge-icon-size: 1.25rem;
+  --contact-video-badge-arrow-size: 1rem;
+  --contact-video-badge-arrow-shift: 2px;
 
   /* Clients */
   --clients-card-width: 11rem;
