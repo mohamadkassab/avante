@@ -6,7 +6,6 @@ import Typography from "@mui/material/Typography";
 import { useInView } from "@/hooks/useInView";
 import { contact } from "@/content/contact";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
-import NorthEastIcon from "@mui/icons-material/NorthEast";
 import HeroVideo from "@/components/HeroVideo";
 
 const { info, video } = contact;
@@ -117,10 +116,6 @@ export default function ContactInfoCards() {
               bgcolor: "var(--color-linkedin)",
               borderColor: "var(--color-linkedin)",
             },
-            "&:hover .video-badge-arrow, &:focus-visible .video-badge-arrow": {
-              transform:
-                "translate(var(--contact-video-badge-arrow-shift), calc(-1 * var(--contact-video-badge-arrow-shift)))",
-            },
           }}
         >
           <HeroVideo mp4={video.mp4} startWhenVisible position="top" />
@@ -132,25 +127,17 @@ export default function ContactInfoCards() {
               bottom: "var(--contact-video-badge-offset)",
               display: "inline-flex",
               alignItems: "center",
-              gap: "var(--contact-video-badge-gap)",
-              px: "var(--contact-video-badge-px)",
-              py: "var(--contact-video-badge-py)",
+              justifyContent: "center",
+              p: "var(--contact-video-badge-p)",
               borderRadius: "var(--contact-video-badge-radius)",
               bgcolor: "var(--color-btn-glass-bg)",
               border: "var(--contact-video-badge-border-width) solid var(--color-btn-glass-border)",
               backdropFilter: "var(--contact-video-badge-blur)",
               color: "var(--color-text-white)",
-              fontSize: "var(--contact-video-badge-font-size)",
-              fontWeight: "var(--font-weight-medium)",
               transition: "background-color var(--duration-base), border-color var(--duration-base)",
             }}
           >
             <LinkedInIcon sx={{ fontSize: "var(--contact-video-badge-icon-size)" }} />
-            {video.label}
-            <NorthEastIcon
-              className="video-badge-arrow"
-              sx={{ fontSize: "var(--contact-video-badge-arrow-size)", transition: "transform var(--duration-base)" }}
-            />
           </Box>
         </Box>
       </Box>
