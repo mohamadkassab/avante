@@ -26,7 +26,8 @@ export const products = {
   },
 };
 
-type ImageRef = { src: string; alt: string };
+/** `cutout`: a transparent product cut-out, framed with padding; a photo (the default) fills its frame. */
+type ImageRef = { src: string; alt: string; cutout?: boolean };
 export type DocFile = { label: string; href: string };
 
 /**
@@ -116,6 +117,7 @@ export const productCategories: ProductCategory[] = [
     image: {
       src: asset("/images/products/commercial-kitchen-canopies/condensate-hood/cover-CD.webp"),
       alt: "Commercial Kitchen Canopies",
+      cutout: true,
     },
     homeImage: {
       src: asset("/images/products/commercial-kitchen-canopies/home-cover.webp"),

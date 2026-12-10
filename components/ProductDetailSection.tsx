@@ -59,14 +59,19 @@ function ProductFeatureRow({
             borderRadius: "var(--radius-card)",
             overflow: "hidden",
             boxShadow: "var(--shadow-xl)",
-            p: "var(--product-page-image-padding)",
+            p: category.image.cutout ? "var(--product-page-image-padding)" : 0,
           }}
         >
           <Box
             component="img"
             src={category.image.src}
             alt={category.image.alt}
-            sx={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }}
+            sx={{
+              width: "100%",
+              height: "100%",
+              objectFit: category.image.cutout ? "contain" : "cover",
+              display: "block",
+            }}
           />
         </Box>
       </Box>
